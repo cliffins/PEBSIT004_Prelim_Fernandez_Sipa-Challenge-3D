@@ -6,6 +6,11 @@ public class MenuController : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject howToPlayPanel;
 
+    private void Start()
+    {
+        gameObject.AddComponent<ProfileMenuUI>();
+    }
+
     public void PlayGame()
     {
         SceneManager.LoadScene("GameScene");

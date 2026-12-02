@@ -112,3 +112,18 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local credentials, signing material and runtime player data
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*service-account*.json
+*serviceAccount*.json
+SipaProfile/
+profile.dat*
+profile.key*
+/tools/Week13Checks/bin/
+/tools/Week13Checks/obj/
+!/tools/Week13Checks/Week13Checks.csproj

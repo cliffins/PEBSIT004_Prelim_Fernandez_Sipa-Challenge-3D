@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private SipaController sipa;
 
     private int score = 0;
+    private string saveMessage = "";
 
     public GameState State { get; private set; }
 
@@ -93,6 +94,10 @@ public class GameManager : MonoBehaviour
 
         score += amount;
 
+        // Save each new best, including when the app is interrupted mid-round.
+        if (!PlayerProfile.Store.RecordScore(score, out saveMessage))
+            Debug.LogWarning(saveMessage);
+
         UpdateScoreUI();
 
         Debug.Log("Score: " + score);
@@ -100,7 +105,7 @@ public class GameManager : MonoBehaviour
 
     private void UpdateScoreUI()
     {
-        scoreText.text = "Score: " + score;
+        scoreText.text = "Score: " + score + "   |   Best: " + PlayerProfile.Store.BestScore;
     }
 
     public void TogglePause()
@@ -134,7 +139,9 @@ public class GameManager : MonoBehaviour
 
         sipa.SetFrozen(true);
 
-        finalScoreText.text = "Final Score: " + score;
+        finalScoreText.text = "Final Score: " + score + "\n" +
+            (PlayerProfile.Store.HasProfile ? "Best: " + PlayerProfile.Store.BestScore : "Guest round - score not saved") +
+            (string.IsNullOrEmpty(saveMessage) ? "" : "\n" + saveMessage);
 
         gameOverPanel.SetActive(true);
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,10 +10,11 @@ public class PlayerController : MonoBehaviour
     [Header("Kick")]
     [SerializeField] private KickZone kickZone;
 
-    [Header("Animation")]
-    [SerializeField] private Animator animator;
+    [Header("Player Visual")]
+    [SerializeField] private PlayerVisualController playerVisual;
 
-    private float moveDirection = 0f;
+    // Used by the mobile LEFT and RIGHT buttons
+    private float mobileMoveDirection = 0f;
 
     private void Update()
     {
@@ -22,14 +24,47 @@ public class PlayerController : MonoBehaviour
         if (!GameManager.Instance.IsPlaying)
             return;
 
+        HandleKeyboardInput();
         MovePlayer();
+    }
+
+    private void HandleKeyboardInput()
+    {
+        // SPACE = Kick
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            Kick();
+        }
     }
 
     private void MovePlayer()
     {
+        float keyboardDirection = 0f;
+        Keyboard keyboard = Keyboard.current;
+
+        // A or Left Arrow = move left
+        if (keyboard != null && (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed))
+        {
+            keyboardDirection = -1f;
+        }
+
+        // D or Right Arrow = move right
+        if (keyboard != null && (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed))
+        {
+            keyboardDirection = 1f;
+        }
+
+        // Keyboard has priority when a keyboard key is held.
+        // Otherwise use the mobile button direction.
+        float finalDirection =
+            keyboardDirection != 0f
+            ? keyboardDirection
+            : mobileMoveDirection;
+
         Vector3 position = transform.position;
 
-        position.x += moveDirection * moveSpeed * Time.deltaTime;
+        position.x +=
+            finalDirection * moveSpeed * Time.deltaTime;
 
         position.x = Mathf.Clamp(
             position.x,
@@ -38,31 +73,48 @@ public class PlayerController : MonoBehaviour
         );
 
         transform.position = position;
+
+        // Update the player picture
+        if (playerVisual != null)
+        {
+            if (finalDirection != 0f)
+            {
+                playerVisual.ShowMove(finalDirection);
+            }
+            else
+            {
+                playerVisual.ShowIdle();
+            }
+        }
     }
 
+    // MOBILE LEFT BUTTON
     public void MoveLeft()
     {
         if (GameManager.Instance != null &&
             GameManager.Instance.IsPlaying)
         {
-            moveDirection = -1f;
+            mobileMoveDirection = -1f;
         }
     }
 
+    // MOBILE RIGHT BUTTON
     public void MoveRight()
     {
         if (GameManager.Instance != null &&
             GameManager.Instance.IsPlaying)
         {
-            moveDirection = 1f;
+            mobileMoveDirection = 1f;
         }
     }
 
+    // Called when mobile movement button is released
     public void StopMove()
     {
-        moveDirection = 0f;
+        mobileMoveDirection = 0f;
     }
 
+    // MOBILE KICK BUTTON + SPACEBAR
     public void Kick()
     {
         if (GameManager.Instance == null ||
@@ -71,36 +123,36 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Play the kick animation
-        if (animator != null)
+        // Show kick sprite
+        if (playerVisual != null)
         {
-            animator.SetTrigger("Kick");
-        }
-        else
-        {
-            Debug.LogWarning("Animator is not assigned!");
+            playerVisual.ShowKick();
         }
 
-        // Check if KickZone is assigned
         if (kickZone == null)
         {
-            Debug.LogError("KickZone is not assigned!");
+            Debug.LogError(
+                "KickZone is not assigned to PlayerController!"
+            );
+
             return;
         }
 
-        // Try to kick the Sipa
         bool successfulKick = kickZone.TryKick();
 
-        // Increase score only if the Sipa was successfully kicked
         if (successfulKick)
         {
             GameManager.Instance.AddScore(1);
 
-            Debug.Log("Successful kick! Score +1");
+            Debug.Log(
+                "Successful kick! Score +1"
+            );
         }
         else
         {
-            Debug.Log("Kick animation played, but the Sipa was not in range.");
+            Debug.Log(
+                "Kick attempted, but Sipa was not inside KickZone."
+            );
         }
     }
 }
