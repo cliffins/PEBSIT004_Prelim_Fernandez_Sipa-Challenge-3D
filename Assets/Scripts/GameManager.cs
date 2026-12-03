@@ -90,7 +90,7 @@ public class GameManager : MonoBehaviour
 
     public void AddScore(int amount)
     {
-        if (!IsPlaying)
+        if (!IsPlaying || amount <= 0)
             return;
 
         score += amount;
@@ -136,6 +136,11 @@ public class GameManager : MonoBehaviour
     {
         if (State == GameState.GameOver)
             return;
+
+        // A terminal state must cancel the pending countdown, including Ready-state failures.
+        StopAllCoroutines();
+        countdownText.gameObject.SetActive(false);
+        pausePanel.SetActive(false);
 
         Time.timeScale = 1f;
 
