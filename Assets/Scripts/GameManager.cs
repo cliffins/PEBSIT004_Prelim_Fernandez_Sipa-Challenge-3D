@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
 
     private int score = 0;
     private string saveMessage = "";
+    private GameState stateBeforePause;
 
     public GameState State { get; private set; }
 
@@ -110,9 +111,12 @@ public class GameManager : MonoBehaviour
 
     public void TogglePause()
     {
-        if (State == GameState.Playing)
+        if (State == GameState.Playing || State == GameState.Ready)
         {
+            stateBeforePause = State;
             State = GameState.Paused;
+            var player = FindAnyObjectByType<PlayerController>();
+            if (player != null) player.StopMove();
 
             pausePanel.SetActive(true);
 
@@ -124,7 +128,7 @@ public class GameManager : MonoBehaviour
 
             pausePanel.SetActive(false);
 
-            State = GameState.Playing;
+            State = stateBeforePause;
         }
     }
 
@@ -146,6 +150,21 @@ public class GameManager : MonoBehaviour
         gameOverPanel.SetActive(true);
 
         Debug.Log("GAME OVER");
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) PauseForInterruption();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) PauseForInterruption();
+    }
+
+    public void PauseForInterruption()
+    {
+        if (State == GameState.Playing || State == GameState.Ready) TogglePause();
     }
 
     public void RestartGame()

@@ -143,6 +143,8 @@ public class PlayerController : MonoBehaviour
         if (successfulKick)
         {
             GameManager.Instance.AddScore(1);
+            if (GameUsabilityUI.Instance != null)
+                GameUsabilityUI.Instance.ShowKickFeedback(true);
 
             Debug.Log(
                 "Successful kick! Score +1"
@@ -150,6 +152,8 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            if (GameUsabilityUI.Instance != null)
+                GameUsabilityUI.Instance.ShowKickFeedback(false);
             Debug.Log(
                 "Kick attempted, but Sipa was not inside KickZone."
             );
