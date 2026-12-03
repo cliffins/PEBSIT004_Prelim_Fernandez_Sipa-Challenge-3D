@@ -116,9 +116,82 @@ public sealed class Week15EvidenceRunner : MonoBehaviour
         Click("Reset profile");
         Require(!PlayerProfile.Store.HasProfile && PlayerProfile.Store.BestScore == 0, "Confirmed reset clears profile");
         yield return Capture("07-profile-reset.png");
+        yield return ExtendedPlay();
         File.AppendAllText(Path.Combine(output, "unity-smoke.txt"), "COMPLETE: failures=" + failures + ". Automated UI callbacks and scene integration.\n" +
             "Scores were injected through GameManager.AddScore for this integration test; these are not human playtest results.\n");
         Application.Quit(failures == 0 ? 0 : 1);
+    }
+
+    private IEnumerator ExtendedPlay()
+    {
+        PlayerProfile.Store.SaveNickname("StressPlayer", out _);
+        float started = Time.realtimeSinceStartup;
+        int rounds = 0, kicks = 0, successfulRounds = 0, pauses = 0;
+        bool bounded = true, stopped = true, terminal = true;
+        while (Time.realtimeSinceStartup - started < 120f)
+        {
+            SceneManager.LoadScene("GameScene");
+            yield return new WaitForSecondsRealtime(.4f);
+            var gm = GameManager.Instance;
+            while (gm.State == GameState.Ready || gm.State == GameState.Paused)
+            {
+                if (gm.State == GameState.Paused) gm.TogglePause();
+                yield return null;
+            }
+            var player = FindAnyObjectByType<PlayerController>();
+            var sipa = FindAnyObjectByType<SipaController>();
+            float roundStart = Time.realtimeSinceStartup, nextKick = 0, nextPause = roundStart + 2;
+            while ((gm.State == GameState.Playing || gm.State == GameState.Paused) && Time.realtimeSinceStartup - roundStart < 20f)
+            {
+                if (gm.State == GameState.Paused) { gm.TogglePause(); yield return null; continue; }
+                float dx = sipa.transform.position.x - player.transform.position.x;
+                if (dx > .12f) player.MoveRight();
+                else if (dx < -.12f) player.MoveLeft();
+                else player.StopMove();
+                if (Time.realtimeSinceStartup >= nextKick)
+                {
+                    // Real kick-zone detection and physics; no score or position injection.
+                    player.Kick(); kicks++; nextKick = Time.realtimeSinceStartup + .05f;
+                }
+                bounded &= Mathf.Abs(player.transform.position.x) <= 4.01f;
+                if (Time.realtimeSinceStartup >= nextPause)
+                {
+                    for (int i = 0; i < 20; i++) gm.TogglePause();
+                    gm.TogglePause();
+                    Vector3 held = player.transform.position;
+                    for (int i = 0; i < 100; i++) { player.MoveLeft(); player.MoveRight(); player.Kick(); }
+                    yield return new WaitForSecondsRealtime(.15f);
+                    stopped &= gm.State == GameState.Paused && Vector3.Distance(held, player.transform.position) < .001f;
+                    gm.TogglePause(); pauses++; nextPause = Time.realtimeSinceStartup + 2;
+                }
+                yield return null;
+            }
+            player.StopMove();
+            // Let gravity and GroundFail finish the round, without calling GameOver.
+            float deadline = Time.realtimeSinceStartup + 12;
+            while ((gm.State == GameState.Playing || gm.State == GameState.Paused) && Time.realtimeSinceStartup < deadline)
+            {
+                if (gm.State == GameState.Paused) gm.TogglePause();
+                yield return null;
+            }
+            terminal &= gm.State == GameState.GameOver;
+            string score = GameObject.Find("ScoreText").GetComponent<TMP_Text>().text;
+            if (!score.StartsWith("Score: 0 ")) successfulRounds++;
+            string before = score;
+            for (int i = 0; i < 500; i++) { player.Kick(); player.MoveLeft(); player.MoveRight(); }
+            yield return null;
+            terminal &= gm.State == GameState.GameOver && GameObject.Find("ScoreText").GetComponent<TMP_Text>().text == before;
+            rounds++;
+            File.AppendAllText(Path.Combine(output, "extended-play.txt"), "Round " + rounds + ": " + score + "; terminal=" + gm.State + "\n");
+            if (rounds == 1) yield return Capture("11-physics-round.png");
+        }
+        Require(rounds >= 3 && Time.realtimeSinceStartup - started >= 120, "T17 Two-minute natural-physics session completes multiple rounds");
+        Require(successfulRounds > 0, "T18 Real kick-zone contacts award points");
+        Require(bounded, "T19 Tracking input stays within movement bounds");
+        Require(pauses > 0 && stopped, "T20 Rapid pause and paused input preserve stopped movement");
+        Require(terminal, "T21 Ground collision ends rounds and game-over rejects rapid input");
+        Require(kicks >= 100, "T22 At least 100 timed kick attempts execute");
+        File.AppendAllText(Path.Combine(output, "extended-play.txt"), "DurationSeconds=" + (Time.realtimeSinceStartup-started) + "; rounds=" + rounds + "; kicks=" + kicks + "; scoredRounds=" + successfulRounds + "; pauseBursts=" + pauses + "\n");
     }
 
     private void Click(string objectName)

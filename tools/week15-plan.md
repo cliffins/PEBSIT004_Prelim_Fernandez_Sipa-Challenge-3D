@@ -30,4 +30,6 @@ Build depends on Unity import and compilation. Integration tests depend on visib
 Android physical-device and approved emulator testing: deferred, no recorded approval/device session.
 Low-memory/low-storage device behavior and touch layout: deferred.
 Audio controls, network interruption and multiplayer isolation: not applicable to current offline game features.
-Natural physics loop and repeated successful kicks need additional coverage beyond controlled score injection.
+Extended coverage: a minimum 120-second real-physics session per configuration, multiple rounds, 50 ms kick cadence, movement following the sipa, 20-toggle pause bursts, 100 input triplets while paused, and 500 input triplets at game-over. No sipa position or score injection during this session. Longer soak and physical touch remain deferred.
+
+Harness note: resume expected focus-loss pauses during extended rounds, then wait for GroundFail to end the round. The initial interrupted-run log is preserved separately; it is not relabelled as passed.
