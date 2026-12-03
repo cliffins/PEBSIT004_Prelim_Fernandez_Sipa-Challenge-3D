@@ -1,0 +1,10 @@
+# Week 16 controlled profiling plan
+Starting game commit: dc4ca7881e07898a06fc73bb5eaebaccfca2670c; main branch. Preserve the separate Week 15 reflection wording edit.
+Windows x64 Development, Unity 6000.6.2f1, Direct3D11, 1280x720, vSync off, target 60 FPS, existing quality level. Host hardware is recorded by SystemInfo.
+Scenario: load GameScene, complete countdown, freeze the sipa outside the kick zone, warm up 2 seconds, run 60 seconds with 20 kick callbacks per second. This isolates repeated input costs and avoids changing the successful-score count between builds. It is not a natural-physics scenario. Week 15 regression supplies natural-physics coverage.
+Collect per-frame elapsed/frame time, Main Thread duration, GC allocations, Total Used Memory, Draw Calls and SetPass counters. Main Thread includes waits and is not CPU utilization percent. Record scene-load wall time and Windows output bytes. No GPU timing/battery/thermal claim; rendering counters are supporting evidence only.
+Binary Unity Profiler capture is enabled identically in both measurements. Instrumentation adds overhead. Single-run desktop comparisons are descriptive, not statistically proven mobile improvements.
+After each run, measure 1000 ShowKick calls and 1000 out-of-range TryKick calls separately with Stopwatch and current-thread allocation totals. These targeted probes identify resource risks; probe timings are outside the 60-second frame capture.
+Candidates to investigate, not yet conclusions: repeated coroutine construction for visual kicks; diagnostic logging of normal misses. Retain changes only if probes demonstrate reduced cost while regression still passes. Keep all physics, artwork, save semantics and game rules unchanged.
+Targets: reduce identified recurring allocation or logging cost; describe whole-frame results without claiming causality from a single run. Regression: Week15EvidenceRunner on final Windows build and LocalProfileStore filesystem suite.
+Approved physical device/emulator status: not supplied; PC profiling only. GPU time, energy and thermal behavior remain unmeasured.
