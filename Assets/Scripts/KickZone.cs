@@ -41,11 +41,9 @@ public class KickZone : MonoBehaviour
 
     public bool TryKick()
     {
-        Debug.Log("TryKick() was called");
 
         if (currentSipa == null)
         {
-            Debug.LogWarning("KICK FAILED: No Sipa detected inside KickZone");
             return false;
         }
 
