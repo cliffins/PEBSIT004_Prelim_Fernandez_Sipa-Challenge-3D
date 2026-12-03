@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class PlayerVisualController : MonoBehaviour
 {
@@ -14,7 +13,8 @@ public class PlayerVisualController : MonoBehaviour
     [Header("Kick Animation")]
     [SerializeField] private float kickDisplayTime = 0.25f;
 
-    private Coroutine kickRoutine;
+    private bool kickActive;
+    private float kickUntil;
     private bool isMoving = false;
 
     private void Start()
@@ -26,7 +26,7 @@ public class PlayerVisualController : MonoBehaviour
     {
         isMoving = false;
 
-        if (kickRoutine == null && spriteRenderer != null)
+        if (!kickActive && spriteRenderer != null)
         {
             spriteRenderer.sprite = idleSprite;
         }
@@ -39,7 +39,7 @@ public class PlayerVisualController : MonoBehaviour
         if (spriteRenderer == null)
             return;
 
-        if (kickRoutine == null)
+        if (!kickActive)
         {
             spriteRenderer.sprite = moveSprite;
         }
@@ -57,35 +57,14 @@ public class PlayerVisualController : MonoBehaviour
 
     public void ShowKick()
     {
-        if (kickRoutine != null)
-        {
-            StopCoroutine(kickRoutine);
-        }
-
-        kickRoutine = StartCoroutine(KickSpriteRoutine());
+        kickActive = true;
+        kickUntil = Time.time + kickDisplayTime;
+        if (spriteRenderer != null) spriteRenderer.sprite = kickSprite;
     }
-
-    private IEnumerator KickSpriteRoutine()
+    private void Update()
     {
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.sprite = kickSprite;
-        }
-
-        yield return new WaitForSeconds(kickDisplayTime);
-
-        kickRoutine = null;
-
-        if (spriteRenderer == null)
-            yield break;
-
-        if (isMoving)
-        {
-            spriteRenderer.sprite = moveSprite;
-        }
-        else
-        {
-            spriteRenderer.sprite = idleSprite;
-        }
+        if (!kickActive || Time.time < kickUntil) return;
+        kickActive = false;
+        if (spriteRenderer != null) spriteRenderer.sprite = isMoving ? moveSprite : idleSprite;
     }
 }
