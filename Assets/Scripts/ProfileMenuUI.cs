@@ -75,6 +75,14 @@ public sealed class ProfileMenuUI : MonoBehaviour
         Label(panel, "Reset removes the nickname and best score from this game.",
             new Vector2(0, -365), new Vector2(820, 55), 24, Color.white);
         overlay.SetActive(false);
+        var credits = Rect("Credits dialog", root.transform, Vector2.zero, new Vector2(1120, 830)).gameObject;
+        credits.AddComponent<Image>().color = navy;
+        Label(credits.transform, "SIPA CHALLENGE 3D", new Vector2(0, 330), new Vector2(1040, 70), 44, gold);
+        Label(credits.transform, "Version " + Application.version + " | Week 17 release candidate\n\nClifford John B. Fernandez | 23-10477\nPhilippine Games and Sports\n\nArtwork and code assistance: ChatGPT / Codex\nEngine and packages: Unity Technologies\nLiberation Sans font: SIL Open Font License 1.1\n\nOffline local profile; no account or cloud sync.\nSee the included credits and license records.", Vector2.zero, new Vector2(1040, 540), 30, Color.white);
+        Button(credits.transform, "Close credits", new Vector2(0, -330), new Vector2(420, 80), teal, () => credits.SetActive(false));
+        credits.SetActive(false);
+        var creditsButton = Button(safe, "Credits", new Vector2(250, 150), new Vector2(420, 80), teal, () => credits.SetActive(true));
+        creditsButton.GetComponent<RectTransform>().anchorMin = creditsButton.GetComponent<RectTransform>().anchorMax = new Vector2(0, 0);
         if (!string.IsNullOrEmpty(PlayerProfile.Store.Notice)) Open();
     }
 

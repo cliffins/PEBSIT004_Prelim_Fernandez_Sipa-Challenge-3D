@@ -127,3 +127,9 @@ profile.key*
 /tools/Week13Checks/bin/
 /tools/Week13Checks/obj/
 !/tools/Week13Checks/Week13Checks.csproj
+
+# Local submission artifacts, recovery scenes and generated build resources
+/Submission/
+/Assets/_Recovery/
+/Assets/Resources/GDKEditionAutoGen*
+/Assets/Resources/PerformanceTestRun*
