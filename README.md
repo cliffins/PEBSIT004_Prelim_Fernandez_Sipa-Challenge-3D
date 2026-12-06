@@ -1,55 +1,97 @@
 # Sipa Challenge 3D
 
-Clifford John B. Fernandez | 23-10477  
-Theme: Philippine Games and Sports  
-Course: MOBILE DEV 002 | Week 13
+| Field | Details |
+|---|---|
+| Student | Clifford John B. Fernandez |
+| Student number | 23-10477 |
+| Course | MOBILE DEV 002 Advanced Mobile Application Development |
+| Theme | Philippine Games and Sports |
+| Platform | Windows PC submission |
+| Engine | Unity 6000.6.2f1, C# |
+| Repository | https://github.com/cliffins/PEBSIT004_Prelim_Fernandez_Sipa-Challenge-3D-2026-09-23_15-01-34 |
+| Submission tag | `pa2-week18-final-pc` |
+| Submission source commit | `ce3e2175b68712877bfde70a16f3ddd2e087bab6` |
+| Game version | `1.0.0-rc.1` |
+| Last updated | December 6, 2026 |
 
-Unity editor: **6000.6.2f1**. Target: Android (ARM64, Android 8.0/API 26 or later). The existing Windows keyboard controls are retained.
+## The game
 
-## Play and install
+Sipa Challenge 3D is a single-player game based on the Filipino game of sipa.
+Move beneath the sipa and kick it before it touches the ground. Each successful
+kick adds one point. Ground contact ends the round, and the player can restart
+to try for a higher score.
 
-The Android test APK is in `Submission/FERNANDEZ_Clifford_John_23-10477_Sipa_Challenge_3D/Week_13/Fernandez_Clifford_John_PT5.apk`.
+An optional local player profile saves a nickname and best score on the same
+computer. Guest play is available, but guest scores are not saved. No internet
+connection or online account is required.
 
-1. Copy the APK to your Android phone and open it. Permit installation from the chosen file manager if Android asks.
-2. Open Sipa Challenge 3D. Choose **Player profile** to save a nickname, or play as a guest.
-3. Tap **Play**. Move under the sipa and kick while it is in range. A successful kick adds one point; ground contact ends the round.
-4. Use pause, restart and main menu as needed. Registered local profiles keep their best score after closing the game.
+ChatGPT/Codex assisted with implementation, test harnesses, profiling, corrections,
+packaging and documentation. The existing artwork was reported as coming from
+ChatGPT. Assistance and available license information are recorded in the
+submission documents and `Licenses` folder.
 
-Mobile controls: **LEFT**, **RIGHT**, **KICK**. Desktop controls: **A / Left Arrow**, **D / Right Arrow**, **Space**.
+## Installation
 
-This is a locally built test APK, not a Play Store release. Installation and touch/lifecycle behavior still need verification on an actual phone; no Android device was connected during automated verification.
+**Windows:** extract `Fernandez_Clifford_John_PA2_Windows.zip` into a folder, then
+run `Sipa Challenge 3D.exe`. Keep the executable, Data folder and all accompanying
+files together. Do not run the game directly from inside the ZIP.
 
-## Week 13 local profile
+**From source:** extract `Fernandez_Clifford_John_PA2_Source.zip`, add the extracted
+Unity project through Unity Hub, and open it with Unity **6000.6.2f1**. Allow Unity
+to import the assets, then open `Assets/Scenes/StartScene.unity` and press Play.
+Alternatively, clone the repository above and check out `pa2-week18-final-pc`
+to open the final submission source snapshot. Open the project in Unity Hub
+with the same editor version.
 
-- One optional nickname per installation, 2-20 characters. Use a nickname rather than personal information.
-- Best score saves after each new record. Guest rounds do not persist scores.
-- Rename keeps the best score. Reset asks for confirmation and clears both nickname and best score.
-- Invalid/corrupt saves fail safely and require explicit reset before saving again.
-- Temporary-file replacement protects against partial writes. Specific temporary Windows file locks receive a short bounded retry.
-- HMAC-SHA256 checks integrity using a randomly generated local key. This is not encryption, authentication or server-side anti-cheat. Full access to both save and key defeats this protection.
+The final Windows archive contains the unchanged Week 17 release candidate,
+version `1.0.0-rc.1`, built from commit
+`9b50d7f9946c9e92744ac01f06a81d52e5d21ad3`. The Week 18 tag identifies the final
+source and documentation snapshot; it does not identify a new game binary.
 
-Data location: `Application.persistentDataPath/SipaProfile/`. `profile.dat` stores the nickname, best score, format metadata and integrity tag. `profile.key` holds the local random key. Reset retains the key and replaces the profile with an empty one; no old-profile backup is retained. OS backups and forensic erasure are outside this feature.
+## Controls
 
-## Source and verification
+| Action | Keyboard | On-screen control |
+|---|---|---|
+| Move left | A or Left Arrow | Hold LEFT with the mouse |
+| Move right | D or Right Arrow | Hold RIGHT with the mouse |
+| Kick | Space | Click KICK |
+| Pause or resume | Use the mouse | PAUSE, then Resume |
+| Restart after game over | Use the mouse | RESTART |
+| Return to title screen | Use the mouse | MAIN MENU |
+| View instructions | Use the mouse | HOW TO PLAY on the title screen |
+| Save a nickname | Use the mouse and keyboard | Player profile on the title screen |
 
-Repository: https://github.com/cliffins/PEBSIT004_Prelim_Fernandez_Sipa-Challenge-3D-2026-09-23_15-01-34
+Wait for the ready countdown before playing. Move close enough to the sipa
+before kicking; a missed kick does not award points. Switching away from the
+game window pauses the round. Return to the window and choose Resume to continue.
 
-Run `git rev-parse HEAD` for the local revision. The generated submission README and `Week_13/Evidence/source-version.json` record the packaged revision and file hashes. The local commit is not automatically uploaded to GitHub.
+## Submission contents
 
-Open the project in Unity Hub with Unity 6000.6.2f1. Build scenes: `Assets/Scenes/StartScene.unity`, then `Assets/Scenes/GameScene.unity`.
+The following files belong to the separately prepared Week 18 submission folder.
+Generated builds, reports and evidence are excluded from Git; they are not
+downloads included in this repository.
 
-Storage checks (requires .NET 10 SDK):
+- `Fernandez_Clifford_John_PA2_Final_Report.pdf` ? final milestone report.
+- `Fernandez_Clifford_John_PA2_Technical_Documentation.pdf` ? architecture, local data and implementation details.
+- `Fernandez_Clifford_John_PA2_User_Guide.pdf` ? installation and playing instructions.
+- `Fernandez_Clifford_John_Week18_Reflection.pdf` ? Week 18 reflection.
+- `Fernandez_Clifford_John_PA2_Presentation.pptx` ? presentation slides.
+- `Fernandez_Clifford_John_PA2_Originality_Declaration.docx` ? editable declaration for review and signature; submit the signed PDF version.
+- `Fernandez_Clifford_John_PA2_Windows.zip` ? complete playable Windows build.
+- `Fernandez_Clifford_John_PA2_Source.zip` ? Unity source snapshot.
+- `Evidence/` ? recorded checks, screenshots and supporting evidence.
+- `Licenses/` ? available third-party license records.
+- `Defense_Evidence_Index.md` ? demonstration preparation and evidence index.
+- `SHA256SUMS.txt` ? file hashes for checking package integrity.
 
-```powershell
-dotnet run --project tools/Week13Checks -- .utmp/week13-tests
-```
+## Known limitations
 
-The tests create isolated fixtures and never target the normal game profile. Unity batch build entry points are `Week13Build.Windows` and `Week13Build.Android`. The Windows evidence build includes an opt-in `-week13Evidence <output-folder>` runner. The Android submission excludes that runner. Evidence scores are controlled integration inputs, not human playtest results.
-
-Actual checks: 15 storage cases passed; automated Unity integration checks passed; Windows and Android builds completed with zero errors. See the evidence report for warnings, limits and pending phone checks.
-
-## Credits and assistance
-
-The student reported ChatGPT assistance for the existing images and scripts. Codex/ChatGPT assisted with the Week 13 code, tests, evidence and reports. Unity and TextMesh Pro retain their respective licenses. See the disclosure PDF for the provenance information still to review.
-
-The reflection draft is in `Submission/Review_Before_Submitting/`. It must be reviewed and rewritten in the student's own words before submission. Reports and generated screenshots are in the personal submission folder; generated build/cache directories are not source deliverables.
+- This submission provides a Windows build. Android installation, touch controls
+  and phone performance have not been verified.
+- Independent player feedback from three participants has not been verified.
+- Profiles are local to one device, with no cloud sync, online account or multiplayer.
+- Save integrity protection is not encryption or server-grade anti-cheat.
+- There is no separate settings screen, volume control or control remapping.
+- Complete generation and provenance records for the existing artwork are unavailable.
+- The prepared slides and evidence do not establish completion of the personal
+  demonstration, viva or E3 examination.
