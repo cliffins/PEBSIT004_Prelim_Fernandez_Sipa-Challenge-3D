@@ -8,9 +8,9 @@
 | Theme | Philippine Games and Sports |
 | Platform | Windows PC submission |
 | Engine | Unity 6000.6.2f1, C# |
-| Repository | https://github.com/cliffins/PEBSIT004_Prelim_Fernandez_Sipa-Challenge-3D-2026-09-23_15-01-34 |
+| Repository | https://github.com/cliffins/PEBSIT004_Prelim_Fernandez_Sipa-Challenge-3D |
 | Submission tag | `pa2-week18-final-pc` |
-| Submission source commit | `ce3e2175b68712877bfde70a16f3ddd2e087bab6` |
+| Submission source commit | `fe8e0cf55cb8edb2078b643d15f614c02f964f83` |
 | Game version | `1.0.0-rc.1` |
 | Last updated | December 6, 2026 |
 
@@ -45,7 +45,7 @@ with the same editor version.
 
 The final Windows archive contains the unchanged Week 17 release candidate,
 version `1.0.0-rc.1`, built from commit
-`9b50d7f9946c9e92744ac01f06a81d52e5d21ad3`. The Week 18 tag identifies the final
+`878f71a3f9e95735e2afcdb3bdda99fe7b1c1a97`. The Week 18 tag identifies the final
 source and documentation snapshot; it does not identify a new game binary.
 
 ## Controls
@@ -95,3 +95,10 @@ downloads included in this repository.
 - Complete generation and provenance records for the existing artwork are unavailable.
 - The prepared slides and evidence do not establish completion of the personal
   demonstration, viva or E3 examination.
+
+## Commit identity correction
+
+On December 11, 2026, commit and tag attribution was corrected to the GitHub
+account `cliffins`. Source trees and game binaries were unchanged. Existing
+reports and source archives may contain the earlier commit IDs; use
+[COMMIT_ID_MAPPING.md](COMMIT_ID_MAPPING.md) to resolve them.
